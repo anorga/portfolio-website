@@ -64,14 +64,15 @@ export function Contact() {
           </div>
         </div>
         <form
-          className="contact-form"
+          className={`contact-form${status === "success" ? " form-sent" : ""}`}
           onSubmit={handleSubmit}
           onChange={() => {
             if (status === "success" || status === "error") setStatus("idle");
           }}
-          aria-label="Send Chris a message"
+          aria-label="Send Chris a note"
           aria-busy={submitting}
         >
+          <span className="note-pin" aria-hidden />
           <div className="form-row">
             <label htmlFor="name">
               Name <span aria-hidden>*</span>
@@ -134,7 +135,7 @@ export function Contact() {
               type="submit"
               disabled={submitting}
             >
-              {submitting ? "Sending…" : "Send message"}
+              {submitting ? "Sending…" : "Send note"}
             </button>
             <div
               role="status"
@@ -142,11 +143,11 @@ export function Contact() {
               aria-atomic="true"
             >
               {status === "success" && (
-                <p>Thanks! Your message has been sent.</p>
+                <p>Thanks! Your note is pinned to my board.</p>
               )}
               {status === "error" && (
                 <p className="form-error">
-                  Couldn’t send your message. Please{" "}
+                  Couldn’t send your note. Please{" "}
                   <a href={`mailto:${site.email}`}>email me directly</a>.
                 </p>
               )}

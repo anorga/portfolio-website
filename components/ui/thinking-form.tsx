@@ -8,7 +8,12 @@ import {
   useReducedMotion,
   useSpring,
 } from "motion/react";
-import { MODE_FRAMES, resolvePreset, type OrbState } from "thinking-orbs";
+import {
+  MODE_FRAMES,
+  resolvePreset,
+  scaleCounts,
+  type OrbState,
+} from "thinking-orbs";
 import { paintFrame } from "thinking-orbs/engine";
 
 const forms: OrbState[] = [
@@ -47,7 +52,11 @@ export function ThinkingForm({
     const element = canvas.current;
     const ctx = element?.getContext("2d");
     if (!element || !ctx || reduced === null) return;
-    const preset = resolvePreset(form, 64);
+    // ~44% denser than the stock 64 preset (the engine's largest tune). The
+    // package builds its own smaller sizes with the same count scaling, so
+    // the geometry stays valid — it just reads as an object, not noise.
+    const stock = resolvePreset(form, 64);
+    const preset = { ...stock, opts: scaleCounts(stock.opts, 1.44) };
     let raf = 0;
     let visible = false;
     let dark = document.documentElement.classList.contains("dark");

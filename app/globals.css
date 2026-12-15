@@ -2221,3 +2221,270 @@ em {
     rotate: 0deg;
   }
 }
+
+/* ============================================================
+   Revision pass (branch: test/design-revisions)
+   02 · orb plinth — the artwork becomes a framed instrument
+   03 · section registers — split / band / note compositions
+   04 · skills at instrument scale — cards anchored by the orbs
+   05 · contact note — the form becomes an Ambient-Notes card
+   ============================================================ */
+
+/* --- 02 · hero orb: plinth + placard + density (engine: scaleCounts 1.44) --- */
+.thinking-form.hero-form {
+  width: min(100%, clamp(280px, 34vw, 480px));
+}
+.orb-switch {
+  width: 100%;
+  padding: 26px 24px 18px;
+  border: 1px solid color-mix(in srgb, var(--control-border) 72%, transparent);
+  border-radius: 18px;
+  background:
+    radial-gradient(
+      circle at 50% 32%,
+      color-mix(in srgb, rgb(var(--ink-color)) 9%, var(--stage)) 0%,
+      var(--stage) 60%
+    );
+  box-shadow: var(--shadow-lift);
+  transition: border-color 0.3s;
+}
+.orb-switch:hover {
+  border-color: var(--control-border);
+}
+.orb-controls {
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--control-border);
+}
+.orb-name {
+  font-size: 24px;
+}
+
+/* --- 03 · register A — projects: the deck nests into the headline's gap --- */
+.work-section .section-heading > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.work-section .motion-title > span:nth-child(2) {
+  margin-left: auto;
+}
+
+/* --- 03 + 04 · register B — skills: the headline becomes a cropped band --- */
+@media (min-width: 760px) {
+  .skills-section {
+    overflow-x: clip;
+  }
+  .skills-section .motion-title {
+    font-size: clamp(64px, 12.8vw, 200px);
+    line-height: 0.9;
+    letter-spacing: -0.075em;
+    margin-inline: -28px;
+  }
+  .skills-section .motion-title > span:nth-child(2) {
+    margin-left: auto;
+    padding-right: 14px;
+  }
+}
+
+/* --- 04 · skills cards — same engine, at anchor scale --- */
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 60px;
+}
+.capability {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  row-gap: 12px;
+  padding: 34px 24px 26px;
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--control-border) 72%, transparent);
+  border-radius: 18px;
+  background: var(--card);
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.capability:hover {
+  transform: translateY(-4px);
+  border-color: var(--control-border);
+  box-shadow: var(--shadow-lift);
+}
+.capability-index {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  font: 600 11px var(--font-mono), monospace;
+  letter-spacing: 0.12em;
+  color: var(--signal-ink);
+}
+.capability-form {
+  width: clamp(150px, 13vw, 180px);
+  grid-row: auto;
+  align-self: center;
+  margin-bottom: 4px;
+}
+.capability h3 {
+  font-size: 24px;
+}
+.capability p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.capability-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+.capability-tools li {
+  padding: 6px 10px;
+  border: 1px dashed var(--control-border);
+  border-radius: 999px;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.capability:hover .capability-tools li {
+  background: var(--accent-solid);
+  color: var(--accent-fg);
+  border-style: solid;
+  border-color: transparent;
+}
+@media (max-width: 980px) {
+  .capability-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* --- 05 · register C — contact: the form becomes a pinned note --- */
+.contact-form {
+  position: relative;
+  gap: 20px;
+  padding: 38px 30px 28px;
+  border: 1px solid color-mix(in srgb, var(--control-border) 55%, transparent);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow-lift);
+  rotate: -1.4deg;
+  transition: rotate 0.4s ease;
+}
+.dark .contact-form {
+  background: var(--cocoa-surface);
+  border-color: #5b4032;
+}
+.contact-form.form-sent {
+  rotate: 0deg;
+}
+.note-pin {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--signal),
+    color-mix(in srgb, var(--signal) 55%, #000000)
+  );
+  box-shadow: 0 3px 6px #00000040;
+  transform: translateX(-50%);
+  transition: transform 0.4s;
+}
+.contact-form.form-sent .note-pin {
+  transform: translateX(-50%) scale(1.2);
+}
+.contact-form input,
+.contact-form textarea {
+  border: 0;
+  border-bottom: 1.5px dashed var(--control-border);
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 2px 10px;
+  min-height: 44px;
+}
+.contact-form textarea {
+  min-height: 120px;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 9px;
+}
+.contact-form .button-primary {
+  position: relative;
+  padding-right: 42px;
+}
+.contact-form .button-primary::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: 0;
+  width: 28px;
+  border-left: 1.5px dashed
+    color-mix(in srgb, var(--accent-fg) 55%, transparent);
+  border-radius: 0 999px 999px 0;
+  pointer-events: none;
+}
+.contact-form .form-hint {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.contact-form [role="status"] p {
+  font: 500 13px var(--font-mono), monospace;
+}
+.contact-form.form-sent [role="status"] p {
+  color: var(--signal-ink);
+}
+
+/* --- revision pass · mobile --- */
+@media (max-width: 759px) {
+  .hero-aside {
+    order: -1;
+    margin-top: 4px;
+  }
+  .thinking-form.hero-form {
+    width: min(100%, 260px);
+  }
+  .capability {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+    padding: 32px 20px 24px;
+  }
+  .capability-form {
+    width: 150px;
+  }
+  .capability h3 {
+    font-size: 26px;
+  }
+  .capability p {
+    font-size: 15px;
+  }
+  .contact-form {
+    padding: 34px 22px 24px;
+  }
+}
+
+/* --- revision pass · reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .capability:hover {
+    transform: none;
+  }
+  .contact-form {
+    rotate: 0deg;
+    transition: none;
+  }
+  .note-pin {
+    transition: none;
+  }
+}
