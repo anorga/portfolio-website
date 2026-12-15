@@ -2270,20 +2270,16 @@ em {
   margin-left: auto;
 }
 
-/* --- 03 + 04 · register B — skills: the headline becomes a cropped band --- */
+/* --- 03 + 04 · register B — skills: the headline becomes a band, kept
+   inside the column (no horizontal crop — Chris, 2026-12-15) --- */
 @media (min-width: 760px) {
-  .skills-section {
-    overflow-x: clip;
-  }
   .skills-section .motion-title {
-    font-size: clamp(64px, 12.8vw, 200px);
+    font-size: clamp(56px, 10vw, 150px);
     line-height: 0.9;
     letter-spacing: -0.075em;
-    margin-inline: -28px;
   }
   .skills-section .motion-title > span:nth-child(2) {
     margin-left: auto;
-    padding-right: 14px;
   }
 }
 
