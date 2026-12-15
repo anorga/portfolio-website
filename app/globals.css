@@ -2260,6 +2260,9 @@ em {
 .orb-name {
   font-size: 24px;
 }
+.orb-trigger {
+  white-space: nowrap;
+}
 
 /* --- 03 · register A — projects: the deck nests into the headline's gap --- */
 .work-section .section-heading > div:first-child {
@@ -2283,7 +2286,20 @@ em {
   }
 }
 
-/* --- 04 · skills cards — same engine, at anchor scale --- */
+/* --- 04 · skills cards — same engine, at anchor scale.
+   NOTE: `.capability-grid .capability` (two classes) — a single-class
+   grid-template-columns override loses to a pre-existing rule on this
+   branch base; the extra class wins regardless of source order. All
+   children pinned to track 1 so no implicit columns reappear. --- */
+.capability-grid .capability {
+  grid-template-columns: minmax(0, 1fr);
+}
+.capability-grid .capability .capability-form,
+.capability-grid .capability h3,
+.capability-grid .capability p,
+.capability-grid .capability .capability-tools {
+  grid-column: 1 / -1;
+}
 .capability-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
